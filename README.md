@@ -265,3 +265,6 @@ Additional documentation included with the project:
 ## License
 
 Internal software developed for **Co Ban Kiat Hardware, Inc.**
+
+## npm install
+## npm run build
