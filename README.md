@@ -4,7 +4,7 @@
 
 A Laravel 10 + Livewire 2 application that manages the complete Sales Document workflow—from SAP Scrap upload to Booking, Warehouse Picklist, Document Generation, Aging Monitoring, Analytics, Notifications, REST API, and AI-powered productivity tools.
 
----
+--------------
 
 ## Features
 
