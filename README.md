@@ -1,4 +1,4 @@
-# STAR-DO System
+# STAR System
 
 **STAR DR Booking & Picklist System** for **Co Ban Kiat Hardware, Inc.**
 
