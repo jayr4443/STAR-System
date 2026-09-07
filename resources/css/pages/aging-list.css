@@ -1,0 +1,510 @@
+/*
+ * Aging List — page-specific styles (extracted from
+ * resources/views/livewire/aging/aging-list.blade.php).
+ *
+ * WHY MOVED HERE:
+ *  - This is a full-page Livewire route component. Its <style> block used
+ *    to live inside the component's own Blade template. Livewire re-sends
+ *    a component's full rendered HTML on every wire:click / wire:model
+ *    update (search, sort, pagination, party lookup, etc.) — so this CSS
+ *    was being retransmitted over the wire on EVERY interaction, not just
+ *    the first page load.
+ *  - Now it's a normal static asset: fetched once, cached by the browser,
+ *    and never touches the Livewire AJAX payload again.
+ *  - Loaded once via @vite() from a @push('styles') block in the view,
+ *    which Livewire only renders on the initial full-page load anyway.
+ */
+
+/* ─── Base ─────────────────────────────────────────────────────────────── */
+.aging-page { padding: 4px 0; }
+
+/* ─── Header ───────────────────────────────────────────────────────────── */
+.ag-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    margin-bottom: 14px;
+    background: #fff;
+    border: 1px solid #E8EDF4;
+    border-radius: 14px;
+    box-shadow: 0 1px 4px rgba(15,23,42,.05);
+}
+.ag-title { margin: 0; font-size: 20px; font-weight: 800; color: #0F172A; }
+.ag-sub   { margin: 3px 0 0; font-size: 13px; color: #64748B; }
+.ag-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* ─── Bucket summary cards ────────────────────────────────────────────── */
+.ag-bucket-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.ag-bucket-card {
+    background: #fff;
+    border: 1px solid #E8EDF4;
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 4px rgba(15,23,42,.04);
+}
+.ag-bucket-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #64748B;
+    font-weight: 700;
+}
+.ag-bucket-amount {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-top: 4px;
+}
+
+/* ─── Filters ──────────────────────────────────────────────────────────── */
+.ag-filters {
+    background: #fff;
+    border: 1px solid #E8EDF4;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(15,23,42,.04);
+}
+.ag-filter-inner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.ag-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+.ag-field-icon {
+    position: absolute;
+    left: 10px;
+    color: #94A3B8;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+.ag-field--search { flex: 1 1 200px; min-width: 160px; }
+.ag-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px 0 32px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #0F172A;
+    background: #F8FAFC;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    box-sizing: border-box;
+}
+.ag-input:focus {
+    border-color: #2563EB;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+.ag-select {
+    height: 36px;
+    padding: 0 28px 0 10px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #0F172A;
+    background: #F8FAFC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2394A3B8' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    cursor: pointer;
+    transition: border-color .15s;
+    flex: 1 1 130px;
+    min-width: 0;
+}
+.ag-select:focus {
+    border-color: #2563EB;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+
+/* ─── Table card ───────────────────────────────────────────────────────── */
+.ag-table-card {
+    background: #fff;
+    border: 1px solid #E8EDF4;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(15,23,42,.06);
+}
+.ag-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ag-table {
+    width: 100%;
+    min-width: 960px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.ag-table thead tr {
+    background: #F8FAFC;
+    border-bottom: 1px solid #E8EDF4;
+}
+.ag-table th {
+    padding: 11px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #64748B;
+    text-align: left;
+    white-space: nowrap;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+}
+.ag-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+}
+.ag-row:last-child td { border-bottom: none; }
+.ag-row:hover { background: #FAFBFD; }
+
+.ag-mono { font-family: monospace; font-size: 12px; }
+.ag-primary { color: #1E3A8A; font-weight: 700; }
+.ag-customer-name {
+    font-weight: 600;
+    font-size: 13px;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.ag-date-cell { font-size: 12px; color: #64748B; white-space: nowrap; }
+.ag-pill {
+    display: inline-block;
+    background: #F1F5F9;
+    color: #475569;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.ag-days-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.ag-bucket-tag {
+    display: inline-block;
+    background: #EFF6FF;
+    color: #1E40AF;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.ag-empty {
+    text-align: center;
+    padding: 52px 24px;
+    color: #94A3B8;
+}
+.ag-empty svg { display: block; margin: 0 auto 10px; opacity: .35; }
+
+.ag-actions-cell {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.act-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .12s ease;
+    font-family: inherit;
+}
+.act-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15,23,42,.1); }
+.act-view  { background: #F8FAFC; color: #1E3A8A; border-color: #CBD5E1; }
+.act-edit  { background: #EFF6FF; color: #1E40AF; border-color: #BFDBFE; }
+
+/* ─── Pagination ───────────────────────────────────────────────────────── */
+.ag-pagination {
+    padding: 12px 16px;
+    border-top: 1px solid #F1F5F9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.ag-page-info { font-size: 12px; color: #64748B; }
+.ag-page-btns { display: flex; gap: 3px; flex-wrap: wrap; align-items: center; }
+.pg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid #E2E8F0;
+    background: #fff;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all .1s;
+    text-decoration: none;
+}
+.pg-btn:hover:not(.pg-disabled):not(.pg-active) { background: #F8FAFC; border-color: #94A3B8; }
+.pg-active   { background: #1E3A8A; color: #fff; border-color: #1E3A8A; }
+.pg-disabled { opacity: .4; cursor: not-allowed; pointer-events: none; }
+.pg-ellipsis { font-size: 12px; color: #94A3B8; padding: 0 3px; line-height: 30px; }
+
+/* Modal styling (.modal-backdrop, .modal-box, .modal-title, .modal-close-btn, etc.)
+   now lives once in resources/views/layouts/app.blade.php and applies here
+   automatically since this view is rendered through that layout. */
+
+/* ─── Form utilities ───────────────────────────────────────────────────────
+   NOTE: .form-group / .form-label / .form-control / .form-error / .btn /
+   .btn-primary / .btn-outline are already defined GLOBALLY in
+   resources/css/app.css (loaded on every page). They used to be redeclared
+   here with the exact same bare selector names — a silent duplicate that
+   only won by being later in the cascade. This page intentionally wants a
+   more compact 36px-tall control (vs. the global default), so instead of
+   redeclaring the shared classes we scope the overrides under .aging-page,
+   which keeps the customization explicit and page-local instead of a
+   hidden global-class shadow. ────────────────────────────────────────── */
+.aging-page .form-group { margin-bottom: 12px; }
+.aging-page .form-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 4px;
+}
+.aging-page .form-control {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #0F172A;
+    background: #fff;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    box-sizing: border-box;
+}
+.aging-page .form-control:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+.aging-page .form-error {
+    font-size: 11px;
+    color: #DC2626;
+    margin-top: 4px;
+}
+
+/* ─── Buttons ──────────────────────────────────────────────────────────── */
+.aging-page .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .15s;
+    font-family: inherit;
+    border: 1px solid transparent;
+}
+.aging-page .btn-primary {
+    background: #1E3A8A;
+    color: #fff;
+}
+.aging-page .btn-primary:hover { background: #1E40AF; box-shadow: 0 4px 14px rgba(30,58,138,.3); }
+.aging-page .btn-primary:disabled { opacity: .6; cursor: wait; }
+
+.aging-page .btn-outline {
+    background: #fff;
+    color: #334155;
+    border-color: #E2E8F0;
+}
+.aging-page .btn-outline:hover { background: #F8FAFC; border-color: #94A3B8; }
+
+/* ─── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .ag-header         { flex-direction: column; align-items: stretch; }
+    .ag-actions        { justify-content: center; }
+    .ag-filter-inner   { flex-direction: column; align-items: stretch; }
+    .ag-field--search,
+    .ag-select         { flex: 1 1 100%; width: 100%; }
+    .ag-bucket-grid    { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Source tags ──────────────────────────────────────────────────────── */
+.ag-source-tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.ag-source-booking { background: #EFF6FF; color: #1E40AF; }
+.ag-source-manual  { background: #FFFBEB; color: #92400E; }
+.ag-source-import  { background: #F0FDF4; color: #166534; }
+
+/* ─── Delivery tag ─────────────────────────────────────────────────────── */
+.ag-delivered-tag {
+    display: inline-block;
+    background: #F0FDF4;
+    color: #166534;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.ag-not-delivered-tag {
+    display: inline-block;
+    color: #94A3B8;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.act-deliver { background: #F0FDF4; color: #166534; border-color: #BBF7D0; }
+
+/* ─── Party (BP Code / Customer / Pillar / Salesman) search box ───────── */
+.ag-party-box {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+.ag-party-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: #64748B;
+    margin-bottom: 8px;
+}
+.ag-suggest-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(15,23,42,.12);
+    max-height: 260px;
+    overflow-y: auto;
+    z-index: 20;
+}
+.ag-suggest-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #F1F5F9;
+}
+.ag-suggest-item:last-child { border-bottom: none; }
+.ag-suggest-item:hover { background: #F8FAFC; }
+.ag-suggest-badge {
+    flex-shrink: 0;
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+.ag-suggest-booking { background: #EFF6FF; color: #1E40AF; }
+.ag-suggest-customer { background: #FFFBEB; color: #92400E; }
+.ag-suggest-title { font-size: 13px; font-weight: 700; color: #0F172A; }
+.ag-suggest-sub { font-size: 11.5px; color: #64748B; }
+.ag-party-locked {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+.ag-party-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px 16px;
+    font-size: 13px;
+    flex: 1;
+}
+.ag-party-k { display: block; color: #94A3B8; font-size: 10.5px; text-transform: uppercase; letter-spacing: .3px; }
+.ag-party-change {
+    flex-shrink: 0;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    color: #1E40AF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.ag-party-change:hover { background: #F8FAFC; }
+@media (max-width: 640px) {
+    .ag-party-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ─── Live age ticker ──────────────────────────────────────────────────── */
+.ag-live-age { cursor: default; }
+.ag-live-age-detail { font-size: 15px; }
+
+/* ─── Confirm modal ────────────────────────────────────────────────────── */
+.ag-confirm-box { max-width: 380px; text-align: center; }
+.ag-confirm-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #F0FDF4; color: #16A34A;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+}
+.ag-confirm-icon-retag { background: #FFFBEB; color: #92400E; }
+.ag-confirm-title { font-size: 16px; font-weight: 800; color: #0F172A; margin-bottom: 8px; }
+.ag-confirm-body { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 20px; }
+.ag-confirm-actions { display: flex; gap: 10px; justify-content: center; }
+.ag-confirm-actions .btn { flex: 1; }
+
+/* ─── Locked field styling ─────────────────────────────────────────────── */
+.ag-locked-badge {
+    display: inline-block; margin-left: 6px; font-size: 9px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .3px; color: #94A3B8;
+    background: #F1F5F9; padding: 1px 6px; border-radius: 4px; vertical-align: middle;
+}
+.ag-field-hint { font-size: 10.5px; color: #94A3B8; margin-top: 3px; }
+.aging-page .form-control:disabled { background: #F8FAFC; color: #94A3B8; cursor: not-allowed; }

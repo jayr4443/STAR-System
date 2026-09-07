@@ -1,0 +1,1 @@
+<?php /**PATH C:\xampp8.2\htdocs\star_dr\CBK-STAR\vendor\rappasoft\laravel-livewire-tables\resources\views/stubs/custom.blade.php ENDPATH**/ ?>

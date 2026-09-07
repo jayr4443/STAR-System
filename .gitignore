@@ -1,0 +1,6 @@
+﻿.env
+/vendor/
+/node_modules/
+.agents
+.codex 
+/bootstrap/cache/*.php

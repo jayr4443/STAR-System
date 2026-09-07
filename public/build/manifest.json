@@ -1,0 +1,68 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-IlAQPnbf.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/pages/aging-list.css": {
+    "file": "assets/aging-list-CaBZO2Ag.css",
+    "src": "resources/css/pages/aging-list.css",
+    "isEntry": true
+  },
+  "resources/css/pages/booking-list.css": {
+    "file": "assets/booking-list-BAm-_LGT.css",
+    "src": "resources/css/pages/booking-list.css",
+    "isEntry": true
+  },
+  "resources/css/pages/booking-show.css": {
+    "file": "assets/booking-show-CV3BffLj.css",
+    "src": "resources/css/pages/booking-show.css",
+    "isEntry": true
+  },
+  "resources/css/pages/credit-memo-list.css": {
+    "file": "assets/credit-memo-list-BSlKPgSJ.css",
+    "src": "resources/css/pages/credit-memo-list.css",
+    "isEntry": true
+  },
+  "resources/css/pages/document-list.css": {
+    "file": "assets/document-list-CAN1lcKs.css",
+    "src": "resources/css/pages/document-list.css",
+    "isEntry": true
+  },
+  "resources/css/pages/goods-return-slip-list.css": {
+    "file": "assets/goods-return-slip-list-DoD4cjDt.css",
+    "src": "resources/css/pages/goods-return-slip-list.css",
+    "isEntry": true
+  },
+  "resources/css/pages/history-list.css": {
+    "file": "assets/history-list-DYYfevS6.css",
+    "src": "resources/css/pages/history-list.css",
+    "isEntry": true
+  },
+  "resources/css/pages/picklist-list.css": {
+    "file": "assets/picklist-list-CS3XGhgj.css",
+    "src": "resources/css/pages/picklist-list.css",
+    "isEntry": true
+  },
+  "resources/css/pages/replacement-list.css": {
+    "file": "assets/replacement-list-BEIGZTLe.css",
+    "src": "resources/css/pages/replacement-list.css",
+    "isEntry": true
+  },
+  "resources/css/pages/zret-return-list.css": {
+    "file": "assets/zret-return-list-DDxrgVhh.css",
+    "src": "resources/css/pages/zret-return-list.css",
+    "isEntry": true
+  },
+  "resources/css/pages/zret-return-show.css": {
+    "file": "assets/zret-return-show-RwgM9y2a.css",
+    "src": "resources/css/pages/zret-return-show.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-DeVRmY1y.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
